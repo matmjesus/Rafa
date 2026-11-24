@@ -1,561 +1,1113 @@
 <!DOCTYPE html>
-<html lang="pt-BR" class="h-full">
+<html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-    
-    <!-- Meta & Social Sharing Tags -->
-    <meta property="og:type" content="website">
-    <meta property="og:title" content="Para minha filha Rafaela ❤️✨">
-    <meta property="og:description" content="Boa noite, Rafaela! Te amo mil milhões! Uma surpresa super mágica.">
-    <meta property="og:image" content="https://placehold.co/1200x630/0d0618/FFD700.png?text=Boa+Noite+Rafaela+%E2%9D%A4%EF%B8%8F">
-    <meta name="theme-color" content="#0d0618">
-    <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <meta name="description" content="Animação interativa passo a passo: fatoração do 300 e todas as configurações de retângulos com área de 300 m² para encontrar o menor perímetro possível." />
+  <title>Desafio Geométrico: Área 300 m² e Menor Perímetro</title>
+  <style>
+    /* ==========================================================================
+       DESIGN TOKENS & VARIÁVEIS DE TEMA (Mobile-First, Zero Dependências)
+       ========================================================================== */
+    :root {
+      --bg-page: #f4f7fb;
+      --bg-card: #ffffff;
+      --bg-subtle: #eef2f8;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-soft: #dbeafe;
+      --accent: #059669;
+      --accent-soft: #d1fae5;
+      --warning: #d97706;
+      --warning-soft: #fef3c7;
+      --border: #cbd5e1;
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.09);
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    }
 
-    <title>Para minha filha Rafaela ❤️✨</title>
-    
-    <!-- Tailwind CSS CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Plus+Jakarta+Sans:wght@300;400;600;700;800&display=swap" rel="stylesheet">
-    
-    <style>
-        * {
-            -webkit-tap-highlight-color: transparent;
-            user-select: none;
-            -webkit-user-select: none;
-            touch-action: manipulation;
-        }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg-page: #0b1120;
+        --bg-card: #151e32;
+        --bg-subtle: #1e293b;
+        --text-main: #f8fafc;
+        --text-muted: #94a3b8;
+        --primary: #3b82f6;
+        --primary-hover: #60a5fa;
+        --primary-soft: rgba(59, 130, 246, 0.18);
+        --accent: #10b981;
+        --accent-soft: rgba(16, 185, 129, 0.18);
+        --warning: #f59e0b;
+        --warning-soft: rgba(245, 158, 11, 0.18);
+        --border: #334155;
+        --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
+        --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.45);
+      }
+    }
 
-        html, body {
-            height: 100%;
-            width: 100%;
-            overflow: hidden;
-            background-color: #0d0618;
-            font-family: 'Plus Jakarta Sans', sans-serif;
-            margin: 0;
-            padding: 0;
-        }
+    /* ==========================================================================
+       RESET & BASE
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-        .font-cursive {
-            font-family: 'Great Vibes', cursive;
-        }
+    html, body {
+      width: 100%;
+      overflow-x: hidden;
+      font-family: var(--font-sans);
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.55;
+      -webkit-tap-highlight-color: transparent;
+    }
 
-        /* Hardware Accelerated Ultra-Fast CSS Effects */
-        .glass-card {
-            background: rgba(255, 255, 255, 0.08);
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5), 
-                        0 0 20px rgba(236, 72, 153, 0.2);
-            will-change: transform, opacity;
-        }
+    body {
+      padding: 12px;
+      padding-bottom: 48px;
+    }
 
-        /* Neon Text Glows without expensive filters */
-        .text-glow-gold {
-            text-shadow: 0 0 10px rgba(253, 224, 71, 0.8),
-                         0 0 25px rgba(234, 179, 8, 0.5);
-        }
+    .container {
+      max-width: 680px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
 
-        .text-glow-pink {
-            text-shadow: 0 0 12px rgba(244, 114, 182, 0.9),
-                         0 0 30px rgba(236, 72, 153, 0.6);
-        }
+    /* ==========================================================================
+       HEADER COMPACTO
+       ========================================================================== */
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
 
-        .moon-glow {
-            filter: drop-shadow(0 0 15px rgba(254, 240, 138, 0.6));
-        }
+    .badge-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
 
-        /* Animations */
-        @keyframes float {
-            0%, 100% { transform: translateY(0px); }
-            50% { transform: translateY(-8px); }
-        }
+    .btn-ghost {
+      background: var(--bg-card);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      min-height: 36px;
+      touch-action: manipulation;
+      transition: all 0.2s ease;
+    }
 
-        .animate-float {
-            animation: float 3.5s ease-in-out infinite;
-        }
+    .btn-ghost:hover {
+      color: var(--text-main);
+      border-color: var(--primary);
+    }
 
-        @keyframes pulse-glow {
-            0%, 100% { transform: scale(1); }
-            50% { transform: scale(1.04); }
-        }
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      box-shadow: var(--shadow-sm);
+    }
 
-        .animate-pulse-glow {
-            animation: pulse-glow 1.5s ease-in-out infinite;
-        }
+    /* ==========================================================================
+       BOTÕES DE CONTROLE (Mínimo 48px de altura para toque confortável)
+       ========================================================================== */
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
 
-        /* Screen Shake Keyframe (Mobile Hardware Accelerated) */
-        @keyframes fastShake {
-            0% { transform: translate(0, 0); }
-            20% { transform: translate(-4px, 3px); }
-            40% { transform: translate(4px, -3px); }
-            60% { transform: translate(-2px, -2px); }
-            80% { transform: translate(2px, 1px); }
-            100% { transform: translate(0, 0); }
-        }
+    .btn {
+      flex: 1 1 auto;
+      min-height: 48px;
+      padding: 11px 16px;
+      border-radius: var(--radius-md);
+      border: none;
+      font-family: var(--font-sans);
+      font-size: 0.96rem;
+      font-weight: 700;
+      cursor: pointer;
+      touch-action: manipulation;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.12s ease, background-color 0.2s ease, opacity 0.2s ease;
+    }
 
-        .shake-active {
-            animation: fastShake 0.25s ease-out;
-        }
-    </style>
+    .btn:active:not(:disabled) {
+      transform: scale(0.97);
+    }
+
+    .btn:disabled {
+      opacity: 0.42;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.28);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-hover);
+    }
+
+    .btn-secondary {
+      background: var(--bg-subtle);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+    }
+
+    /* ==========================================================================
+       VISUALIZAÇÃO INTERATIVA DOS RETÂNGULOS (TELA COMPACTA)
+       ========================================================================== */
+    .section-header {
+      margin-bottom: 10px;
+    }
+
+    .section-header h2 {
+      font-size: 1.12rem;
+      font-weight: 800;
+      margin-bottom: 2px;
+    }
+
+    .section-header p {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+
+    .rect-counter-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      gap: 8px;
+    }
+
+    .rect-index-pill {
+      font-weight: 800;
+      font-size: 0.86rem;
+      background: var(--primary-soft);
+      color: var(--primary);
+      padding: 5px 11px;
+      border-radius: 999px;
+    }
+
+    .rect-status-pill {
+      font-weight: 700;
+      font-size: 0.8rem;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: var(--warning-soft);
+      color: var(--warning);
+    }
+
+    .rect-status-pill.optimal {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    /* Palco do Retângulo Animado */
+    .canvas-stage {
+      position: relative;
+      width: 100%;
+      height: 225px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      padding: 32px 44px;
+      background-image: radial-gradient(var(--border) 1px, transparent 1px);
+      background-size: 16px 16px;
+    }
+
+    .rect-wrapper {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: width 0.55s cubic-bezier(0.22, 1, 0.36, 1), height 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .dynamic-rect {
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, rgba(37, 99, 235, 0.22), rgba(37, 99, 235, 0.38));
+      border: 3px solid var(--primary);
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 20px rgba(37, 99, 235, 0.18);
+      transition: all 0.5s ease;
+    }
+
+    .dynamic-rect.optimal {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.25), rgba(16, 185, 129, 0.45));
+      border-color: var(--accent);
+      box-shadow: 0 10px 26px rgba(16, 185, 129, 0.32);
+    }
+
+    .area-badge {
+      background: var(--bg-card);
+      color: var(--text-main);
+      font-weight: 800;
+      font-size: 0.85rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      white-space: nowrap;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .dim-top {
+      position: absolute;
+      top: -28px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-family: var(--font-mono);
+      font-weight: 800;
+      font-size: 0.92rem;
+      color: var(--primary);
+      background: var(--bg-card);
+      padding: 2px 8px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    .dim-right {
+      position: absolute;
+      right: -12px;
+      top: 50%;
+      transform: translate(100%, -50%);
+      font-family: var(--font-mono);
+      font-weight: 800;
+      font-size: 0.92rem;
+      color: var(--primary);
+      background: var(--bg-card);
+      padding: 2px 8px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    .rect-wrapper.optimal .dim-top,
+    .rect-wrapper.optimal .dim-right {
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+
+    /* ==========================================================================
+       PERSONAGEM MASCOTE ESTILO MATIFIC APRIMORADO CONVERSANDO COM RAFAELA
+       ========================================================================== */
+    .mascot-dialogue-box {
+      margin-top: 14px;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      background: linear-gradient(135deg, var(--primary-soft), var(--bg-subtle));
+      border: 2px solid var(--primary);
+      border-radius: var(--radius-lg);
+      padding: 12px;
+      box-shadow: var(--shadow-sm);
+      transition: border-color 0.4s ease, background 0.4s ease;
+    }
+
+    .mascot-dialogue-box.optimal {
+      background: linear-gradient(135deg, var(--accent-soft), var(--bg-subtle));
+      border-color: var(--accent);
+    }
+
+    .mascot-avatar-wrap {
+      flex: 0 0 84px;
+      width: 84px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      animation: mascotFloat 2.8s ease-in-out infinite;
+    }
+
+    .mascot-avatar-wrap.bounce-talk {
+      animation: mascotBounce 0.45s cubic-bezier(0.22, 1, 0.36, 1), mascotFloat 2.8s ease-in-out 0.45s infinite;
+    }
+
+    .mascot-name-tag {
+      margin-top: 3px;
+      font-size: 0.68rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      background: var(--primary);
+      color: #ffffff;
+      padding: 2px 9px;
+      border-radius: 999px;
+      box-shadow: 0 2px 6px rgba(37, 99, 235, 0.25);
+    }
+
+    .mascot-dialogue-box.optimal .mascot-name-tag {
+      background: var(--accent);
+      box-shadow: 0 2px 6px rgba(5, 150, 105, 0.25);
+    }
+
+    .speech-bubble {
+      position: relative;
+      flex: 1;
+      background: var(--bg-card);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 11px 13px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .speech-bubble::before {
+      content: "";
+      position: absolute;
+      left: -8px;
+      top: 26px;
+      width: 13px;
+      height: 13px;
+      background: var(--bg-card);
+      border-left: 1.5px solid var(--border);
+      border-bottom: 1.5px solid var(--border);
+      transform: rotate(45deg);
+    }
+
+    .speech-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 4px;
+    }
+
+    .speech-to-rafaela {
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .mascot-dialogue-box.optimal .speech-to-rafaela {
+      color: var(--accent);
+    }
+
+    .speech-text {
+      font-size: 0.9rem;
+      line-height: 1.48;
+      color: var(--text-main);
+    }
+
+    .speech-formula-pill {
+      display: inline-block;
+      margin-top: 7px;
+      font-family: var(--font-mono);
+      font-size: 0.84rem;
+      font-weight: 800;
+      padding: 4px 9px;
+      border-radius: 8px;
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .mascot-dialogue-box.optimal .speech-formula-pill {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    @keyframes mascotFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-4px); }
+    }
+
+    @keyframes mascotBounce {
+      0% { transform: scale(1) translateY(0); }
+      40% { transform: scale(1.08) translateY(-7px); }
+      100% { transform: scale(1) translateY(0); }
+    }
+
+    @keyframes eyeBlink {
+      0%, 92%, 100% { transform: scaleY(1); }
+      95% { transform: scaleY(0.1); }
+    }
+
+    @keyframes handWave {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(-16deg); }
+    }
+
+    .mascot-eyes {
+      transform-origin: 48px 42px;
+      animation: eyeBlink 4.2s infinite;
+    }
+
+    .mascot-waving-arm {
+      transform-origin: 73px 68px;
+      animation: handWave 1.8s ease-in-out infinite;
+    }
+
+    .mascot-dialogue-box.optimal {
+      background: linear-gradient(135deg, var(--accent-soft), var(--bg-subtle));
+      border-color: var(--accent);
+    }
+
+    .mascot-avatar-wrap {
+      flex: 0 0 74px;
+      width: 74px;
+      height: 82px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      animation: mascotFloat 2.8s ease-in-out infinite;
+    }
+
+    .mascot-avatar-wrap.bounce-talk {
+      animation: mascotBounce 0.45s cubic-bezier(0.22, 1, 0.36, 1), mascotFloat 2.8s ease-in-out 0.45s infinite;
+    }
+
+    .mascot-name-tag {
+      margin-top: 2px;
+      font-size: 0.68rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      background: var(--primary);
+      color: #ffffff;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .mascot-dialogue-box.optimal .mascot-name-tag {
+      background: var(--accent);
+    }
+
+    .speech-bubble {
+      position: relative;
+      flex: 1;
+      background: var(--bg-card);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .speech-bubble::before {
+      content: "";
+      position: absolute;
+      left: -9px;
+      top: 22px;
+      width: 14px;
+      height: 14px;
+      background: var(--bg-card);
+      border-left: 1.5px solid var(--border);
+      border-bottom: 1.5px solid var(--border);
+      transform: rotate(45deg);
+    }
+
+    .speech-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+
+    .speech-to-rafaela {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .mascot-dialogue-box.optimal .speech-to-rafaela {
+      color: var(--accent);
+    }
+
+    .speech-text {
+      font-size: 0.94rem;
+      line-height: 1.5;
+      color: var(--text-main);
+    }
+
+    .speech-formula-pill {
+      display: inline-block;
+      margin-top: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.88rem;
+      font-weight: 800;
+      padding: 5px 10px;
+      border-radius: 8px;
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .mascot-dialogue-box.optimal .speech-formula-pill {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    @keyframes mascotFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-4px); }
+    }
+
+    @keyframes mascotBounce {
+      0% { transform: scale(1) translateY(0); }
+      40% { transform: scale(1.08) translateY(-7px); }
+      100% { transform: scale(1) translateY(0); }
+    }
+
+    @keyframes antennaPulse {
+      0%, 100% { transform: scale(1); opacity: 0.9; }
+      50% { transform: scale(1.25); opacity: 1; }
+    }
+
+    .antenna-bulb {
+      transform-origin: 40px 8px;
+      animation: antennaPulse 1.6s ease-in-out infinite;
+    }
+
+    /* Banner de Conclusão Final (9º Retângulo) */
+    .conclusion-banner {
+      margin-top: 16px;
+      background: var(--accent-soft);
+      border: 2px solid var(--accent);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      display: none;
+      animation: popIn 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .conclusion-banner.show {
+      display: block;
+    }
+
+    .conclusion-title {
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--accent);
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .conclusion-text {
+      font-size: 0.92rem;
+      color: var(--text-main);
+    }
+
+    /* ==========================================================================
+       MODAL INSTRUÇÕES GITHUB PAGES
+       ========================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.65);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      max-width: 480px;
+      width: 100%;
+      padding: 20px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .modal-card h3 {
+      font-size: 1.1rem;
+      margin-bottom: 10px;
+    }
+
+    .modal-card ol {
+      padding-left: 20px;
+      font-size: 0.92rem;
+      color: var(--text-main);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .code-inline {
+      font-family: var(--font-mono);
+      background: var(--bg-subtle);
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 0.85rem;
+    }
+
+    /* Confetes leves em CSS */
+    .confetti-container {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 90;
+      overflow: hidden;
+    }
+
+    .confetti-piece {
+      position: absolute;
+      width: 9px;
+      height: 14px;
+      top: -20px;
+      border-radius: 2px;
+      animation: fallConfetti 2.6s linear forwards;
+    }
+
+    @keyframes fallConfetti {
+      0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(105vh) rotate(720deg); opacity: 0; }
+    }
+
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.95) translateY(6px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
 </head>
-<body class="relative h-full w-full flex items-center justify-center p-4 text-white overflow-hidden">
+<body>
 
-    <!-- Canvas Background for Starfield & High Performance Fireworks -->
-    <canvas id="fireworksCanvas" class="absolute inset-0 w-full h-full z-0 cursor-pointer"></canvas>
+  <div class="confetti-container" id="confettiContainer"></div>
 
-    <div id="appWrapper" class="relative w-full h-full flex flex-col items-center justify-between z-10 pointer-events-none">
-        
-        <!-- Header Moon Icon -->
-        <header class="pt-6 sm:pt-8 flex flex-col items-center pointer-events-none animate-float">
-            <div class="relative">
-                <svg class="w-20 h-20 sm:w-24 sm:h-24 moon-glow text-yellow-200" viewBox="0 0 24 24" fill="currentColor">
-                    <path d="M12.3 2a10 10 0 0 0 9.7 11.6 10 10 0 1 1-11.3-11.3 8 8 0 0 1 1.6-.3z" />
-                    <circle cx="18.5" cy="5.5" r="1.2" class="fill-yellow-100 animate-ping" />
-                </svg>
-            </div>
-            <p class="mt-2 text-[11px] font-semibold text-purple-200/80 tracking-widest uppercase">
-                Para Minha Filha Rafaela
-            </p>
-        </header>
-
-        <!-- Main Card Section -->
-        <main class="w-full max-w-md px-3 my-auto flex flex-col items-center justify-center pointer-events-none">
-            
-            <!-- Tap Hint Box -->
-            <div id="initialHint" class="pointer-events-auto cursor-pointer glass-card px-6 py-5 rounded-3xl text-center shadow-2xl animate-pulse-glow transition-all duration-300">
-                <div class="flex items-center justify-center gap-2 text-yellow-300 font-bold text-lg sm:text-xl text-glow-gold">
-                    <span>✨</span>
-                    <span>Toque na tela, Rafaela! ✨</span>
-                </div>
-                <p class="text-xs text-purple-200/90 mt-1.5 font-light">
-                    Toque em qualquer lugar para explodir magia!
-                </p>
-            </div>
-
-            <!-- Revealed Message Card -->
-            <div id="messageCard" class="hidden glass-card rounded-3xl p-6 sm:p-8 text-center space-y-4 transition-all duration-500 transform scale-90 opacity-0 pointer-events-auto">
-                <div class="inline-block px-3 py-1 rounded-full bg-pink-500/20 border border-pink-400/30 text-[10px] font-semibold text-pink-300 uppercase tracking-widest">
-                    Mensagem de Amor
-                </div>
-
-                <div class="space-y-1">
-                    <h1 class="text-3xl sm:text-4xl font-extrabold text-yellow-300 text-glow-gold tracking-tight leading-tight">
-                        Boa noite, Rafaela! 🌙✨
-                    </h1>
-                    <p class="text-4xl sm:text-5xl font-cursive text-pink-300 text-glow-pink transform -rotate-2 py-1">
-                        Te amo mil milhões! ❤️
-                    </p>
-                </div>
-
-                <p class="text-xs sm:text-sm text-purple-100/90 font-light leading-relaxed">
-                    Que as estrelas iluminem seus sonhos e seu coração durma quentinho e cheio de felicidade!
-                </p>
-
-                <!-- Buttons Container -->
-                <div class="pt-3 border-t border-white/15 space-y-2.5">
-                    <button id="superExplosionBtn" class="w-full py-3.5 px-6 rounded-2xl bg-gradient-to-r from-pink-500 via-purple-500 to-indigo-500 text-white font-bold text-sm sm:text-base shadow-lg shadow-pink-500/40 hover:shadow-pink-500/60 transition-all duration-200 transform active:scale-95 flex items-center justify-center gap-2">
-                        <span>🚀</span>
-                        <span>Super Explosão Mágica! ✨</span>
-                    </button>
-
-                    <button id="shareBtn" class="w-full py-2.5 px-4 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-xs font-semibold text-purple-200 flex items-center justify-center gap-2 transition-all active:scale-95">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"></path>
-                        </svg>
-                        <span id="shareText">Compartilhar Amor</span>
-                    </button>
-                </div>
-            </div>
-
-        </main>
-
-        <!-- Footer -->
-        <footer class="pb-6 text-center pointer-events-none">
-            <p class="text-[10px] text-purple-300/60 font-light tracking-wide">
-                Feito com amor para a minha filha Rafaela ❤️
-            </p>
-        </footer>
-
+  <main class="container">
+    <!-- Barra Superior Compacta -->
+    <div class="top-bar">
+      <span class="badge-tag">📐 Desafio Área 300 m²</span>
+      <button type="button" class="btn-ghost" id="btnOpenGithub">🚀 GitHub</button>
     </div>
 
-    <script>
-        // DOM Elements
-        const appWrapper = document.getElementById('appWrapper');
-        const initialHint = document.getElementById('initialHint');
-        const messageCard = document.getElementById('messageCard');
-        const superExplosionBtn = document.getElementById('superExplosionBtn');
-        const shareBtn = document.getElementById('shareBtn');
-        const shareText = document.getElementById('shareText');
-        const canvas = document.getElementById('fireworksCanvas');
-        const ctx = canvas.getContext('2d', { alpha: false });
+    <!-- ======================================================================
+         VISUALIZAÇÃO DIRETA DOS 9 RETÂNGULOS
+         ====================================================================== -->
+    <section class="card" id="stage2Section">
+      <div class="section-header">
+        <h2>Terrenos Retangulares de Área = 300 m²</h2>
+        <p>Avance para explorar as 9 configurações possíveis e achar o menor perímetro.</p>
+      </div>
 
-        let isCardRevealed = false;
-        let particles = [];
-        let shockwaves = [];
-        let backgroundStars = [];
-        let audioCtx = null;
-        let lastTime = performance.now();
+      <div class="rect-counter-bar">
+        <span class="rect-index-pill" id="rectCounterText">Configuração 1 de 9</span>
+        <span class="rect-status-pill" id="rectBadgeStatus">Maior Perímetro (602 m)</span>
+      </div>
 
-        // STRICT MOBILE PERFORMANCE CAP: Limit DPR to max 2 to prevent lag on 3x/4x mobile GPUs
-        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      <!-- Visualização Proporcional Adaptativa -->
+      <div class="canvas-stage" id="canvasStage">
+        <div class="rect-wrapper" id="rectWrapper">
+          <span class="dim-top" id="dimLength">300 m</span>
+          <div class="dynamic-rect" id="dynamicRect">
+            <span class="area-badge">Área = 300 m²</span>
+          </div>
+          <span class="dim-right" id="dimWidth">1 m</span>
+        </div>
+      </div>
 
-        // Offscreen Canvas Sprites (Eliminates costly draw path & shadow calculations in animation loop)
-        function createOffscreenSprite(width, height, drawFn) {
-            const offscreen = document.createElement('canvas');
-            offscreen.width = width * dpr;
-            offscreen.height = height * dpr;
-            const oCtx = offscreen.getContext('2d');
-            oCtx.scale(dpr, dpr);
-            drawFn(oCtx, width, height);
-            return offscreen;
+      <!-- Personagem Mascote Estilo Matific Aprimorado Conversando com Rafaela -->
+      <div class="mascot-dialogue-box" id="mascotDialogueBox" aria-live="polite">
+        <div class="mascot-avatar-wrap" id="mascotAvatarWrap">
+          <!-- Mascote SVG Estilo Matific (Téo Explorador Matemático com Óculos, Topete e Prancheta/Mãozinha) -->
+          <svg width="78" height="82" viewBox="0 0 96 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <defs>
+              <linearGradient id="skinGrad" x1="28" y1="20" x2="68" y2="68" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#FDE68A"/>
+                <stop offset="100%" stop-color="#F59E0B"/>
+              </linearGradient>
+              <linearGradient id="shirtGrad" x1="22" y1="66" x2="74" y2="96" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#3B82F6"/>
+                <stop offset="100%" stop-color="#1D4ED8"/>
+              </linearGradient>
+              <linearGradient id="hairGrad" x1="24" y1="6" x2="70" y2="32" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#4338CA"/>
+                <stop offset="100%" stop-color="#1E1B4B"/>
+              </linearGradient>
+            </defs>
+
+            <!-- Sombra suave no chão -->
+            <ellipse cx="48" cy="95" rx="24" ry="4" fill="#0F172A" opacity="0.14"/>
+
+            <!-- Braço esquerdo segurando régua/esquadro -->
+            <path d="M25 71 Q13 75 16 86" stroke="#F59E0B" stroke-width="7" stroke-linecap="round" fill="none"/>
+            <!-- Esquadro geométrico amarelo -->
+            <polygon points="8,84 24,84 8,68" fill="#10B981" stroke="#047857" stroke-width="1.8" stroke-linejoin="round"/>
+
+            <!-- Braço direito acenando animado -->
+            <g class="mascot-waving-arm">
+              <path d="M71 70 Q84 62 83 50" stroke="#F59E0B" stroke-width="7" stroke-linecap="round" fill="none"/>
+              <circle cx="83" cy="48" r="5" fill="#FDE68A" stroke="#D97706" stroke-width="1.5"/>
+            </g>
+
+            <!-- Camiseta / Corpo estilizado -->
+            <path d="M24 92 C24 72 34 65 48 65 C62 65 72 72 72 92 Z" fill="url(#shirtGrad)" stroke="#1E3A8A" stroke-width="2.5" stroke-linejoin="round"/>
+            <!-- Gola branca e medalha estrela -->
+            <path d="M38 66 L48 75 L58 66" fill="#FFFFFF" stroke="#1E3A8A" stroke-width="2" stroke-linejoin="round"/>
+            <circle cx="48" cy="83" r="5.5" fill="#FBBF24" stroke="#B45309" stroke-width="1.5"/>
+            <text x="48" y="85.5" text-anchor="middle" font-size="7" font-weight="900" fill="#78350F">π</text>
+
+            <!-- Pescoço -->
+            <rect x="42" y="57" width="12" height="11" rx="5" fill="#F59E0B"/>
+
+            <!-- Orelhas -->
+            <circle cx="24" cy="43" r="6" fill="#FBBF24" stroke="#D97706" stroke-width="2"/>
+            <circle cx="72" cy="43" r="6" fill="#FBBF24" stroke="#D97706" stroke-width="2"/>
+
+            <!-- Cabeça expressiva estilo 3D cartoon Matific -->
+            <rect x="25" y="18" width="46" height="44" rx="21" fill="url(#skinGrad)" stroke="#D97706" stroke-width="2.5"/>
+
+            <!-- Cabelo / Topete estilizado -->
+            <path d="M24 33 C22 16 34 8 50 9 C64 10 74 17 72 33 C68 24 61 21 53 22 C45 23 39 17 32 23 C28 26 26 29 24 33 Z" fill="url(#hairGrad)"/>
+            <path d="M44 10 C48 4 58 5 61 11" stroke="#6366F1" stroke-width="3" stroke-linecap="round" fill="none"/>
+
+            <!-- Sobrancelhas expressivas -->
+            <path d="M31 32 Q36 28 41 31" stroke="#1E1B4B" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+            <path d="M55 31 Q60 28 65 32" stroke="#1E1B4B" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+
+            <!-- Olhos + Óculos redondos modernos -->
+            <g class="mascot-eyes">
+              <!-- Olho esquerdo -->
+              <circle cx="37" cy="41" r="6.5" fill="#FFFFFF"/>
+              <circle cx="38" cy="41" r="3.6" fill="#0F172A"/>
+              <circle cx="39.3" cy="39.5" r="1.4" fill="#FFFFFF"/>
+              <!-- Olho direito -->
+              <circle cx="59" cy="41" r="6.5" fill="#FFFFFF"/>
+              <circle cx="58" cy="41" r="3.6" fill="#0F172A"/>
+              <circle cx="59.3" cy="39.5" r="1.4" fill="#FFFFFF"/>
+            </g>
+
+            <!-- Armação dos óculos estilo explorador -->
+            <circle cx="37" cy="41" r="8.5" stroke="#2563EB" stroke-width="2.5" fill="rgba(255,255,255,0.12)"/>
+            <circle cx="59" cy="41" r="8.5" stroke="#2563EB" stroke-width="2.5" fill="rgba(255,255,255,0.12)"/>
+            <line x1="45.5" y1="41" x2="50.5" y2="41" stroke="#2563EB" stroke-width="2.5" stroke-linecap="round"/>
+
+            <!-- Bochechas rosadas -->
+            <ellipse cx="30" cy="49" rx="3.5" ry="2.2" fill="#FB7185" opacity="0.7"/>
+            <ellipse cx="66" cy="49" rx="3.5" ry="2.2" fill="#FB7185" opacity="0.7"/>
+
+            <!-- Nariz fofo -->
+            <path d="M47 44 Q49 47 46 48" stroke="#B45309" stroke-width="2" stroke-linecap="round" fill="none"/>
+
+            <!-- Boca dinâmica controlada via JS -->
+            <path id="mascotMouth" d="M40 52 Q48 59 56 52" stroke="#78350F" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+          </svg>
+          <span class="mascot-name-tag">Téo • Guia</span>
+        </div>
+
+        <div class="speech-bubble">
+          <div class="speech-header">
+            <span class="speech-to-rafaela" id="speechGreeting">💬 Conversando com Rafaela</span>
+          </div>
+          <p class="speech-text" id="speechText">
+            Oi, <strong>Rafaela</strong>! Vamos começar! Aqui o terreno tem <strong>300 m</strong> de comprimento por <strong>1 m</strong> de largura (300 × 1 = 300 m²). Como ele é super comprido e fininho, precisamos de muita cerca para dar a volta toda: o perímetro é de <strong>602 m</strong>!
+          </p>
+          <div class="speech-formula-pill" id="speechFormula">
+            Perímetro = 2 · (300 + 1) = 602 m
+          </div>
+        </div>
+      </div>
+
+      <!-- Botões de Avançar / Voltar Retângulo -->
+      <div class="controls-row">
+        <button type="button" class="btn btn-secondary" id="btnPrevRect" disabled>⬅ Anterior</button>
+        <button type="button" class="btn btn-primary" id="btnNextRect">Próximo Retângulo ➜</button>
+      </div>
+
+      <!-- Conclusão ao chegar no 9º -->
+      <div class="conclusion-banner" id="conclusionBanner" aria-live="polite">
+        <div class="conclusion-title">🏆 Parabéns, Rafaela! Menor Perímetro = 70 m!</div>
+        <p class="conclusion-text">
+          Com dimensões de <strong>20 m × 15 m</strong>, o perímetro é <strong>2 · (20 + 15) = 70 m</strong>.<br />
+          <strong>Segredo geométrico:</strong> Entre todos os retângulos de mesma área, o de <em>menor perímetro</em> é o que tem os lados mais próximos entre si (mais parecido com um quadrado).
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal GitHub Pages -->
+  <div class="modal-backdrop" id="githubModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <h3 id="modalTitle">🚀 Como hospedar grátis no GitHub Pages</h3>
+      <ol>
+        <li>Crie uma conta ou acesse <strong>github.com</strong> e clique em <strong>New repository</strong> (Novo repositório).</li>
+        <li>Dê um nome (ex: <span class="code-inline">terreno-300m2</span>), deixe como <strong>Public</strong> e crie o repositório.</li>
+        <li>Clique em <strong>Add file → Upload files</strong> e envie este arquivo salvo como <span class="code-inline">index.html</span>.</li>
+        <li>Vá na aba <strong>Settings → Pages</strong> do repositório.</li>
+        <li>Em <strong>Branch</strong>, selecione <span class="code-inline">main</span> e clique em <strong>Save</strong>. Em ~1 minuto seu link estará no ar pronto para abrir no celular!</li>
+      </ol>
+      <button type="button" class="btn btn-primary" style="width: 100%;" id="btnCloseGithub">Entendi!</button>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* ======================================================================
+         TODAS AS 9 CONFIGURAÇÕES DE ÁREA 300 m² + FALAS DO MASCOTE PARA RAFAELA
+         ====================================================================== */
+      const rectangles = [
+        {
+          c: 300, l: 1, p: 602,
+          tag: "Maior Perímetro (602 m)",
+          mouth: "M41 54 Q48 50 55 54",
+          message: "Oi, <strong>Rafaela</strong>! Olha esse primeiro terreno: ele tem <strong>300 m</strong> de comprimento por <strong>1 m</strong> de largura (300 × 1 = 300 m²). Como é muito esticado, dar a volta completa exige bastante cerca: o perímetro dá <strong>602 m</strong>!"
+        },
+        {
+          c: 150, l: 2, p: 304,
+          tag: "Perímetro: 304 m",
+          mouth: "M40 52 Q48 58 56 52",
+          message: "Boa, <strong>Rafaela</strong>! Agora dobramos a largura para <strong>2 m</strong> e o comprimento caiu pela metade, para <strong>150 m</strong> (150 × 2 = 300 m²). Repara como o perímetro já despencou de 602 m para <strong>304 m</strong>!"
+        },
+        {
+          c: 100, l: 3, p: 206,
+          tag: "Perímetro: 206 m",
+          mouth: "M40 52 Q48 58 56 52",
+          message: "Veja só, <strong>Rafaela</strong>: com <strong>100 m</strong> de comprimento e <strong>3 m</strong> de largura, a área continua exatos 300 m², mas a soma dos lados diminuiu! Agora o contorno todo mede <strong>206 m</strong>."
+        },
+        {
+          c: 75, l: 4, p: 158,
+          tag: "Perímetro: 158 m",
+          mouth: "M40 52 Q48 59 56 52",
+          message: "Estamos evoluindo, <strong>Rafaela</strong>! Neste retângulo de <strong>75 m × 4 m</strong>, os lados estão ficando menos distantes um do outro. Somando os dois lados e multiplicando por 2, o perímetro cai para <strong>158 m</strong>."
+        },
+        {
+          c: 60, l: 5, p: 130,
+          tag: "Perímetro: 130 m",
+          mouth: "M40 52 Q48 59 56 52",
+          message: "Olha que legal, <strong>Rafaela</strong>: usando <strong>60 m</strong> de comprimento por <strong>5 m</strong> de largura (60 × 5 = 300 m²), o terreno fica cada vez mais compacto e o perímetro baixa para <strong>130 m</strong>!"
+        },
+        {
+          c: 50, l: 6, p: 112,
+          tag: "Perímetro: 112 m",
+          mouth: "M40 52 Q48 59 56 52",
+          message: "Percebeu o padrão, <strong>Rafaela</strong>? Com dimensões de <strong>50 m × 6 m</strong>, quanto mais equilibrados ficam o comprimento e a largura, menor fica o perímetro — agora estamos em <strong>112 m</strong>!"
+        },
+        {
+          c: 30, l: 10, p: 80,
+          tag: "Perímetro: 80 m",
+          mouth: "M39 51 Q48 60 57 51",
+          message: "Uau, <strong>Rafaela</strong>! Dá um salto agora: com <strong>30 m</strong> de comprimento e <strong>10 m</strong> de largura (30 × 10 = 300 m²), o terreno já parece bem mais harmônico e o perímetro caiu para apenas <strong>80 m</strong>!"
+        },
+        {
+          c: 25, l: 12, p: 74,
+          tag: "Perímetro: 74 m",
+          mouth: "M39 51 Q48 60 57 51",
+          message: "Quase lá, <strong>Rafaela</strong>! Com <strong>25 m × 12 m</strong>, a diferença entre os lados é de só 13 metros. O perímetro diminuiu mais um pouquinho, chegando a <strong>74 m</strong>. Será que dá para diminuir ainda mais?"
+        },
+        {
+          c: 20, l: 15, p: 70,
+          tag: "MENOR PERÍMETRO POSSÍVEL!",
+          isOptimal: true,
+          mouth: "M38 50 Q48 62 58 50",
+          message: "Acertamos em cheio, <strong>Rafaela</strong>! Com <strong>20 m × 15 m</strong>, encontramos os divisores mais próximos entre si (parecendo um quadrado)! Por isso, <strong>70 m</strong> é o <strong>menor perímetro possível</strong> para um terreno natural de 300 m²!"
+        }
+      ];
+
+      /* ======================================================================
+         ESTADO DA APLICAÇÃO
+         ====================================================================== */
+      let currentRectIndex = 0;
+      let confettiLaunched = false;
+
+      /* ======================================================================
+         REFERÊNCIAS DOM
+         ====================================================================== */
+      const rectCounterText = document.getElementById("rectCounterText");
+      const rectBadgeStatus = document.getElementById("rectBadgeStatus");
+      const canvasStage = document.getElementById("canvasStage");
+      const rectWrapper = document.getElementById("rectWrapper");
+      const dynamicRect = document.getElementById("dynamicRect");
+      const dimLength = document.getElementById("dimLength");
+      const dimWidth = document.getElementById("dimWidth");
+
+      const mascotDialogueBox = document.getElementById("mascotDialogueBox");
+      const mascotAvatarWrap = document.getElementById("mascotAvatarWrap");
+      const mascotMouth = document.getElementById("mascotMouth");
+      const speechText = document.getElementById("speechText");
+      const speechFormula = document.getElementById("speechFormula");
+
+      const btnPrevRect = document.getElementById("btnPrevRect");
+      const btnNextRect = document.getElementById("btnNextRect");
+      const conclusionBanner = document.getElementById("conclusionBanner");
+
+      const btnOpenGithub = document.getElementById("btnOpenGithub");
+      const btnCloseGithub = document.getElementById("btnCloseGithub");
+      const githubModal = document.getElementById("githubModal");
+
+      /* ======================================================================
+         VISUALIZAÇÃO E NAVEGAÇÃO DOS RETÂNGULOS
+         ====================================================================== */
+      function computeVisualSize(c, l) {
+        const stageWidth = Math.max(200, canvasStage.clientWidth - 110);
+        const stageHeight = 148;
+
+        const ratio = c / l;
+        const visualRatio = Math.pow(ratio, 0.46);
+
+        let w = stageWidth;
+        let h = w / visualRatio;
+
+        if (h > stageHeight) {
+          h = stageHeight;
+          w = h * visualRatio;
         }
 
-        // 1. Star Sprite
-        const starSprite = createOffscreenSprite(24, 24, (oCtx, w, h) => {
-            const cx = w / 2, cy = h / 2, outer = 10, inner = 4;
-            oCtx.fillStyle = '#FFE066';
-            oCtx.beginPath();
-            for (let i = 0; i < 5; i++) {
-                oCtx.lineTo(cx + Math.cos((18 + i * 72) * Math.PI / 180) * outer,
-                             cy - Math.sin((18 + i * 72) * Math.PI / 180) * outer);
-                oCtx.lineTo(cx + Math.cos((54 + i * 72) * Math.PI / 180) * inner,
-                             cy - Math.sin((54 + i * 72) * Math.PI / 180) * inner);
-            }
-            oCtx.closePath();
-            oCtx.fill();
-        });
+        w = Math.max(92, Math.min(stageWidth, w));
+        h = Math.max(24, Math.min(stageHeight, h));
 
-        // 2. Heart Sprite
-        const heartSprite = createOffscreenSprite(24, 24, (oCtx, w, h) => {
-            oCtx.fillStyle = '#FF4D8D';
-            oCtx.beginPath();
-            oCtx.moveTo(12, 18);
-            oCtx.bezierCurveTo(12, 18, 4, 12, 4, 7);
-            oCtx.bezierCurveTo(4, 3, 8, 3, 12, 7);
-            oCtx.bezierCurveTo(16, 3, 20, 3, 20, 7);
-            oCtx.bezierCurveTo(20, 12, 12, 18, 12, 18);
-            oCtx.fill();
-        });
+        return { width: Math.round(w), height: Math.round(h) };
+      }
 
-        // 3. Spark Radial Glow Sprite
-        const sparkSprite = createOffscreenSprite(20, 20, (oCtx, w, h) => {
-            const grad = oCtx.createRadialGradient(10, 10, 0, 10, 10, 10);
-            grad.addColorStop(0, 'rgba(255, 255, 255, 1)');
-            grad.addColorStop(0.4, 'rgba(255, 215, 0, 0.8)');
-            grad.addColorStop(1, 'rgba(255, 105, 180, 0)');
-            oCtx.fillStyle = grad;
-            oCtx.beginPath();
-            oCtx.arc(10, 10, 10, 0, Math.PI * 2);
-            oCtx.fill();
-        });
+      function launchCelebration() {
+        if (confettiLaunched) return;
+        confettiLaunched = true;
+        const container = document.getElementById("confettiContainer");
+        const colors = ["#10b981", "#2563eb", "#f59e0b", "#ec4899", "#8b5cf6"];
 
-        function setupCanvas() {
-            canvas.width = window.innerWidth * dpr;
-            canvas.height = window.innerHeight * dpr;
-            ctx.scale(dpr, dpr);
-
-            // Generate background twinkling starfield
-            backgroundStars = [];
-            const starCount = Math.floor((window.innerWidth * window.innerHeight) / 4500);
-            for (let i = 0; i < starCount; i++) {
-                backgroundStars.push({
-                    x: Math.random() * window.innerWidth,
-                    y: Math.random() * window.innerHeight,
-                    radius: Math.random() * 1.2 + 0.4,
-                    alpha: Math.random(),
-                    speed: Math.random() * 0.015 + 0.005
-                });
-            }
+        for (let i = 0; i < 42; i++) {
+          const piece = document.createElement("div");
+          piece.className = "confetti-piece";
+          piece.style.left = `${Math.random() * 100}vw`;
+          piece.style.backgroundColor = colors[i % colors.length];
+          piece.style.animationDelay = `${Math.random() * 0.7}s`;
+          piece.style.animationDuration = `${2 + Math.random() * 1.2}s`;
+          container.appendChild(piece);
         }
 
-        window.addEventListener('resize', setupCanvas);
-        setupCanvas();
+        setTimeout(() => {
+          container.innerHTML = "";
+        }, 3800);
+      }
 
-        function initAudio() {
-            if (!audioCtx) {
-                const AudioCtx = window.AudioContext || window.webkitAudioContext;
-                if (AudioCtx) audioCtx = new AudioCtx();
-            }
-            if (audioCtx && audioCtx.state === 'suspended') {
-                audioCtx.resume();
-            }
+      function updateRectangleView() {
+        const item = rectangles[currentRectIndex];
+
+        rectCounterText.textContent = `Configuração ${currentRectIndex + 1} de ${rectangles.length}`;
+        rectBadgeStatus.textContent = item.tag;
+        if (item.isOptimal) {
+          rectBadgeStatus.classList.add("optimal");
+          rectWrapper.classList.add("optimal");
+          dynamicRect.classList.add("optimal");
+          mascotDialogueBox.classList.add("optimal");
+          conclusionBanner.classList.add("show");
+          launchCelebration();
+        } else {
+          rectBadgeStatus.classList.remove("optimal");
+          rectWrapper.classList.remove("optimal");
+          dynamicRect.classList.remove("optimal");
+          mascotDialogueBox.classList.remove("optimal");
+          conclusionBanner.classList.remove("show");
         }
 
-        function playExplosionAudio() {
-            try {
-                initAudio();
-                if (!audioCtx) return;
+        const size = computeVisualSize(item.c, item.l);
+        rectWrapper.style.width = `${size.width}px`;
+        rectWrapper.style.height = `${size.height}px`;
 
-                const now = audioCtx.currentTime;
+        dimLength.textContent = `${item.c} m`;
+        dimWidth.textContent = `${item.l} m`;
 
-                // 1. Sub-Bass Synth Boom
-                const osc = audioCtx.createOscillator();
-                const gain = audioCtx.createGain();
-                osc.type = 'sine';
-                osc.frequency.setValueAtTime(160, now);
-                osc.frequency.exponentialRampToValueAtTime(30, now + 0.25);
-                gain.gain.setValueAtTime(0.35, now);
-                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
-                osc.connect(gain);
-                gain.connect(audioCtx.destination);
-                osc.start(now);
-                osc.stop(now + 0.3);
+        speechText.innerHTML = item.message;
+        speechFormula.textContent = `Perímetro = 2 · (${item.c} + ${item.l}) = 2 · ${item.c + item.l} = ${item.p} m`;
+        mascotMouth.setAttribute("d", item.mouth);
 
-                // 2. Magical Crystal Chime Arpeggio
-                const notes = [523.25, 659.25, 783.99, 1046.50, 1318.51]; // C5, E5, G5, C6, E6
-                notes.forEach((freq, idx) => {
-                    const chimeOsc = audioCtx.createOscillator();
-                    const chimeGain = audioCtx.createGain();
-                    chimeOsc.type = 'triangle';
-                    chimeOsc.frequency.setValueAtTime(freq, now + idx * 0.03);
-                    chimeGain.gain.setValueAtTime(0.001, now + idx * 0.03);
-                    chimeGain.gain.exponentialRampToValueAtTime(0.12, now + idx * 0.03 + 0.01);
-                    chimeGain.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.03 + 0.4);
-                    chimeOsc.connect(chimeGain);
-                    chimeGain.connect(audioCtx.destination);
-                    chimeOsc.start(now + idx * 0.03);
-                    chimeOsc.stop(now + idx * 0.03 + 0.45);
-                });
+        mascotAvatarWrap.classList.remove("bounce-talk");
+        void mascotAvatarWrap.offsetWidth;
+        mascotAvatarWrap.classList.add("bounce-talk");
 
-            } catch (e) {
-                console.log("Audio error:", e);
-            }
+        btnPrevRect.disabled = currentRectIndex === 0;
+        if (currentRectIndex === rectangles.length - 1) {
+          btnNextRect.textContent = "↺ Voltar ao 1º Retângulo";
+          btnNextRect.classList.remove("btn-primary");
+          btnNextRect.classList.add("btn-secondary");
+        } else {
+          btnNextRect.textContent = "Próximo Retângulo ➜";
+          btnNextRect.classList.add("btn-primary");
+          btnNextRect.classList.remove("btn-secondary");
         }
+      }
 
-        function triggerHaptics() {
-            if ('vibrate' in navigator) {
-                try {
-                    navigator.vibrate([80, 30, 120]);
-                } catch (e) {}
-            }
-            appWrapper.classList.remove('shake-active');
-            void appWrapper.offsetWidth; // Force reflow
-            appWrapper.classList.add('shake-active');
+      btnNextRect.addEventListener("click", () => {
+        if (currentRectIndex < rectangles.length - 1) {
+          currentRectIndex++;
+        } else {
+          currentRectIndex = 0;
         }
+        updateRectangleView();
+      });
 
-        const COLORS = ['#FFD700', '#FF4D8D', '#A855F7', '#38BDF8', '#00FFCC'];
-
-        class Particle {
-            constructor(x, y) {
-                this.x = x;
-                this.y = y;
-                const angle = Math.random() * Math.PI * 2;
-                const speed = Math.random() * 9 + 3;
-                
-                this.vx = Math.cos(angle) * speed;
-                this.vy = Math.sin(angle) * speed - 1.2;
-                this.gravity = 0.14;
-                this.friction = 0.96;
-                this.alpha = 1;
-                this.decay = Math.random() * 0.02 + 0.015;
-                this.scale = Math.random() * 0.5 + 0.6;
-                
-                const r = Math.random();
-                if (r < 0.35) {
-                    this.sprite = starSprite;
-                    this.size = 24;
-                } else if (r < 0.70) {
-                    this.sprite = heartSprite;
-                    this.size = 24;
-                } else {
-                    this.sprite = sparkSprite;
-                    this.size = 20;
-                }
-            }
-
-            update() {
-                this.vx *= this.friction;
-                this.vy *= this.friction;
-                this.vy += this.gravity;
-                this.x += this.vx;
-                this.y += this.vy;
-                this.alpha -= this.decay;
-            }
-
-            draw(ctx) {
-                if (this.alpha <= 0) return;
-                ctx.globalAlpha = Math.max(0, this.alpha);
-                const w = this.size * this.scale;
-                const h = this.size * this.scale;
-                ctx.drawImage(this.sprite, this.x - w / 2, this.y - h / 2, w, h);
-            }
+      btnPrevRect.addEventListener("click", () => {
+        if (currentRectIndex > 0) {
+          currentRectIndex--;
+          updateRectangleView();
         }
+      });
 
-        class Shockwave {
-            constructor(x, y) {
-                this.x = x;
-                this.y = y;
-                this.radius = 5;
-                this.maxRadius = Math.random() * 40 + 60;
-                this.alpha = 1;
-                this.color = COLORS[Math.floor(Math.random() * COLORS.length)];
-            }
+      window.addEventListener("resize", updateRectangleView);
 
-            update() {
-                this.radius += (this.maxRadius - this.radius) * 0.15 + 2;
-                this.alpha -= 0.045;
-            }
+      /* ======================================================================
+         MODAL GITHUB PAGES
+         ====================================================================== */
+      btnOpenGithub.addEventListener("click", () => githubModal.classList.add("open"));
+      btnCloseGithub.addEventListener("click", () => githubModal.classList.remove("open"));
+      githubModal.addEventListener("click", (e) => {
+        if (e.target === githubModal) githubModal.classList.remove("open");
+      });
 
-            draw(ctx) {
-                if (this.alpha <= 0) return;
-                ctx.save();
-                ctx.globalAlpha = Math.max(0, this.alpha);
-                ctx.strokeStyle = this.color;
-                ctx.lineWidth = 3;
-                ctx.beginPath();
-                ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
-                ctx.stroke();
-                ctx.restore();
-            }
-        }
-
-        // Spawns a high-speed firework burst
-        function createExplosion(x, y, count = 40) {
-            // Cap total particle count to maintain 60FPS on low-end devices
-            if (particles.length > 220) {
-                particles.splice(0, particles.length - 180);
-            }
-
-            shockwaves.push(new Shockwave(x, y));
-
-            for (let i = 0; i < count; i++) {
-                particles.push(new Particle(x, y));
-            }
-        }
-
-        function render(currentTime) {
-            // Delta time calculation
-            const dt = (currentTime - lastTime) / 1000;
-            lastTime = currentTime;
-
-            // Clear Canvas Background (Dark Space)
-            ctx.fillStyle = '#0d0618';
-            ctx.fillRect(0, 0, window.innerWidth, window.innerHeight);
-
-            // Render Background Starfield
-            ctx.fillStyle = '#FFFFFF';
-            for (let i = 0; i < backgroundStars.length; i++) {
-                const s = backgroundStars[i];
-                s.alpha += s.speed;
-                if (s.alpha > 1 || s.alpha < 0.2) s.speed = -s.speed;
-                ctx.globalAlpha = Math.max(0, Math.min(1, s.alpha));
-                ctx.beginPath();
-                ctx.arc(s.x, s.y, s.radius, 0, Math.PI * 2);
-                ctx.fill();
-            }
-
-            // Enable Additive Blending for Ultra-Glowing Fireworks without Lag!
-            ctx.globalCompositeOperation = 'lighter';
-
-            // Draw Shockwaves
-            for (let i = shockwaves.length - 1; i >= 0; i--) {
-                const sw = shockwaves[i];
-                sw.update();
-                sw.draw(ctx);
-                if (sw.alpha <= 0) shockwaves.splice(i, 1);
-            }
-
-            // Draw Particles
-            for (let i = particles.length - 1; i >= 0; i--) {
-                const p = particles[i];
-                p.update();
-                p.draw(ctx);
-                if (p.alpha <= 0) particles.splice(i, 1);
-            }
-
-            // Reset blend mode
-            ctx.globalCompositeOperation = 'source-over';
-            ctx.globalAlpha = 1.0;
-
-            requestAnimationFrame(render);
-        }
-
-        requestAnimationFrame(render);
-
-        function triggerMagic(x, y) {
-            playExplosionAudio();
-            triggerHaptics();
-            createExplosion(x, y, 45);
-
-            if (!isCardRevealed) {
-                isCardRevealed = true;
-                initialHint.classList.add('opacity-0', 'scale-90');
-                setTimeout(() => {
-                    initialHint.classList.add('hidden');
-                    messageCard.classList.remove('hidden');
-                    void messageCard.offsetWidth;
-                    messageCard.classList.remove('scale-90', 'opacity-0');
-                    messageCard.classList.add('scale-100', 'opacity-100');
-                }, 250);
-            }
-        }
-
-        // Pointerdown for instant zero-delay touch response
-        window.addEventListener('pointerdown', (e) => {
-            if (e.target && (e.target.closest('#messageCard') || e.target.closest('button'))) return;
-            triggerMagic(e.clientX, e.clientY);
-        });
-
-        // Super Explosion Cascade Trigger
-        superExplosionBtn.addEventListener('click', (e) => {
-            e.stopPropagation();
-            initAudio();
-
-            const cx = window.innerWidth / 2;
-            const cy = window.innerHeight / 2;
-
-            // Trigger multi-firework cascade
-            const burstLocations = [
-                { x: cx, y: cy - 80, delay: 0 },
-                { x: cx - 100, y: cy + 40, delay: 100 },
-                { x: cx + 100, y: cy + 40, delay: 200 },
-                { x: cx - 60, y: cy - 140, delay: 320 },
-                { x: cx + 60, y: cy - 140, delay: 420 }
-            ];
-
-            burstLocations.forEach(b => {
-                setTimeout(() => {
-                    triggerMagic(b.x, b.y);
-                }, b.delay);
-            });
-        });
-
-        // Web Share API or Clipboard Copy
-        shareBtn.addEventListener('click', (e) => {
-            e.stopPropagation();
-            const shareData = {
-                title: 'Para minha filha Rafaela ❤️✨',
-                text: 'Boa noite, Rafaela! Te amo mil milhões! ❤️✨',
-                url: window.location.href
-            };
-
-            if (navigator.share) {
-                navigator.share(shareData).catch(() => {});
-            } else {
-                const dummy = document.createElement('input');
-                document.body.appendChild(dummy);
-                dummy.value = window.location.href;
-                dummy.select();
-                document.execCommand('copy');
-                document.body.removeChild(dummy);
-
-                shareText.textContent = 'Link Copiado! ❤️';
-                setTimeout(() => {
-                    shareText.textContent = 'Compartilhar Amor';
-                }, 2000);
-            }
-        });
-
-        // Pre-warm audio on touch/click
-        window.addEventListener('touchstart', initAudio, { once: true });
-        window.addEventListener('click', initAudio, { once: true });
-    </script>
+      /* ======================================================================
+         INICIALIZAÇÃO DIRETA NA TELA DOS RETÂNGULOS
+         ====================================================================== */
+      updateRectangleView();
+    })();
+  </script>
 </body>
 </html>
