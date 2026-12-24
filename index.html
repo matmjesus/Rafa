@@ -2,967 +2,251 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Jumanji Nível 2: O Mistério de Rafaela</title>
-  <!-- Tailwind CSS para layout responsivo e fluido -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Fontes temáticas: Cinzel para títulos de selva/ouro e Plus Jakarta Sans para leitura limpa -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#fdf8f3" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <title>Oi Rafa... 🎄</title>
 
   <style>
-    /* Variáveis e estilos customizados de selva, tambores e ouro */
     :root {
-      --jungle-dark: #07140d;
-      --jungle-mid: #0f291b;
-      --jungle-leaf: #19472e;
-      --gold-light: #fde68a;
-      --gold-main: #eab308;
-      --gold-dark: #854d0e;
-      --ember-red: #dc2626;
-      --jade-glow: #10b981;
+      --bg-1: #fffdf9;
+      --bg-2: #f7efe6;
+      --card: rgba(255, 255, 255, 0.95);
+      --border: rgba(180, 83, 9, 0.16);
+      --text: #2b2118;
+      --muted: #5b4b3d;
+      --vermelho: #c83e37;
+      --vermelho-escuro: #a62c26;
+      --dourado: #c99224;
+      --verde: #2f6f4e;
     }
 
     * {
       box-sizing: border-box;
-      user-select: none;
+      margin: 0;
+      padding: 0;
       -webkit-tap-highlight-color: transparent;
     }
 
+    html,
     body {
-      margin: 0;
-      min-height: 100vh;
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      background-color: var(--jungle-dark);
-      color: #f4f7f2;
+      min-height: 100%;
+      min-height: 100dvh;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background:
+        radial-gradient(circle at 15% 15%, rgba(212, 160, 56, 0.22), transparent 42%),
+        radial-gradient(circle at 88% 20%, rgba(200, 62, 55, 0.14), transparent 42%),
+        radial-gradient(circle at 50% 95%, rgba(47, 111, 78, 0.15), transparent 48%),
+        linear-gradient(170deg, var(--bg-1), var(--bg-2));
+      color: var(--text);
       overflow-x: hidden;
-      background-image:
-        radial-gradient(circle at 15% 15%, rgba(16, 185, 129, 0.14) 0%, transparent 45%),
-        radial-gradient(circle at 85% 20%, rgba(234, 179, 8, 0.14) 0%, transparent 42%),
-        radial-gradient(circle at 50% 100%, rgba(6, 78, 59, 0.45) 0%, transparent 65%),
-        linear-gradient(165deg, #06120b 0%, #0d2417 48%, #07140c 100%);
-      position: relative;
     }
 
-    .font-adventure {
-      font-family: 'Cinzel', serif;
+    .tela {
+      min-height: 100dvh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding:
+        max(24px, env(safe-area-inset-top))
+        max(20px, env(safe-area-inset-right))
+        max(28px, env(safe-area-inset-bottom))
+        max(20px, env(safe-area-inset-left));
     }
 
-    /* Textura sutil de folhas e relíquias */
-    .jungle-pattern {
-      background-image:
-        radial-gradient(rgba(234, 179, 8, 0.07) 1.2px, transparent 1.2px),
-        radial-gradient(rgba(52, 211, 153, 0.06) 1.2px, transparent 1.2px);
-      background-size: 36px 36px;
-      background-position: 0 0, 18px 18px;
+    .card {
+      width: 100%;
+      max-width: 480px;
+      padding: clamp(30px, 7vw, 46px) clamp(22px, 6vw, 36px);
+      border-radius: 28px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      box-shadow: 0 22px 54px rgba(120, 72, 28, 0.13);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+      animation: subir 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
 
-    /* Cartão dourado de relicário */
-    .relic-card {
-      background: linear-gradient(145deg, rgba(16, 40, 27, 0.92), rgba(8, 20, 14, 0.96));
-      border: 2px solid rgba(234, 179, 8, 0.42);
-      box-shadow:
-        0 20px 50px rgba(0, 0, 0, 0.65),
-        inset 0 1px 0 rgba(254, 240, 138, 0.25),
-        0 0 35px rgba(234, 179, 8, 0.08);
-      backdrop-filter: blur(10px);
+    .escondida {
+      display: none;
     }
 
-    /* Botão dourado com relevo */
-    .btn-gold {
-      background: linear-gradient(180deg, #facc15 0%, #eab308 55%, #ca8a04 100%);
-      color: #141105;
-      border: 2px solid #fef08a;
-      box-shadow:
-        0 6px 0 #713f12,
-        0 12px 24px rgba(0, 0, 0, 0.55),
-        0 0 20px rgba(250, 204, 21, 0.35);
-      transition: transform 0.14s ease, box-shadow 0.14s ease, filter 0.2s ease;
+    @keyframes subir {
+      from {
+        opacity: 0;
+        transform: translateY(16px) scale(0.98);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
     }
 
-    .btn-gold:hover:not(:disabled) {
-      filter: brightness(1.06);
+    .topo {
+      font-size: clamp(1.5rem, 6vw, 1.9rem);
+      line-height: 1;
+    }
+
+    .badge {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--verde);
+      background: rgba(47, 111, 78, 0.12);
+      border: 1px solid rgba(47, 111, 78, 0.24);
+      padding: 6px 14px;
+      border-radius: 999px;
+    }
+
+    h1 {
+      font-size: clamp(2.1rem, 8vw, 2.9rem);
+      line-height: 1.12;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--vermelho);
+    }
+
+    .titulo-mensagem {
+      font-size: clamp(1.75rem, 7vw, 2.35rem);
+    }
+
+    p {
+      font-size: clamp(1rem, 4.1vw, 1.12rem);
+      line-height: 1.62;
+      color: var(--muted);
+      max-width: 36ch;
+    }
+
+    .mensagem {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .destaque-amor {
+      margin-top: 4px;
+      padding: 14px 18px;
+      border-radius: 18px;
+      background: rgba(200, 62, 55, 0.09);
+      border: 1px solid rgba(200, 62, 55, 0.22);
+      color: var(--vermelho-escuro);
+      font-size: clamp(1.04rem, 4.3vw, 1.2rem);
+      font-weight: 800;
+      letter-spacing: 0.02em;
+    }
+
+    .btn-avancar {
+      margin-top: 8px;
+      width: 100%;
+      max-width: 300px;
+      min-height: 54px;
+      padding: 14px 24px;
+      border: none;
+      border-radius: 16px;
+      background: linear-gradient(135deg, var(--vermelho), var(--vermelho-escuro));
+      color: #fffdf9;
+      font-size: 1.05rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      box-shadow: 0 12px 24px rgba(166, 44, 38, 0.24);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
+    }
+
+    .btn-avancar:hover {
       transform: translateY(-2px);
-      box-shadow:
-        0 8px 0 #713f12,
-        0 16px 28px rgba(0, 0, 0, 0.6),
-        0 0 28px rgba(250, 204, 21, 0.5);
+      filter: brightness(1.04);
     }
 
-    .btn-gold:active:not(:disabled) {
-      transform: translateY(4px);
-      box-shadow:
-        0 2px 0 #713f12,
-        0 5px 12px rgba(0, 0, 0, 0.5);
+    .btn-avancar:active {
+      transform: scale(0.97);
     }
 
-    .btn-gold:disabled {
-      opacity: 0.45;
-      cursor: not-allowed;
-      filter: grayscale(0.35);
+    .btn-avancar:focus-visible {
+      outline: 3px solid var(--dourado);
+      outline-offset: 3px;
     }
 
-    /* Botões de opção de resposta */
-    .option-btn {
-      background: linear-gradient(180deg, rgba(22, 56, 37, 0.9) 0%, rgba(12, 32, 21, 0.95) 100%);
-      border: 2px solid rgba(110, 231, 183, 0.25);
-      box-shadow: 0 5px 0 rgba(4, 15, 9, 0.9), 0 8px 18px rgba(0, 0, 0, 0.4);
-      transition: all 0.15s ease;
+    .btn-voltar {
+      margin-top: 6px;
+      width: 100%;
+      max-width: 240px;
+      min-height: 48px;
+      padding: 12px 20px;
+      border-radius: 14px;
+      border: 1px solid rgba(47, 111, 78, 0.28);
+      background: #ffffff;
+      color: var(--verde);
+      font-size: 0.98rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.16s ease, background 0.16s ease;
     }
 
-    .option-btn:hover:not(:disabled) {
-      border-color: rgba(250, 204, 21, 0.85);
-      transform: translateY(-2px);
-      background: linear-gradient(180deg, rgba(30, 74, 49, 0.95) 0%, rgba(16, 42, 28, 0.98) 100%);
-    }
-
-    .option-btn:active:not(:disabled) {
-      transform: translateY(3px);
-      box-shadow: 0 2px 0 rgba(4, 15, 9, 0.9);
-    }
-
-    .option-selected {
-      border-color: #facc15 !important;
-      background: linear-gradient(180deg, rgba(161, 98, 7, 0.55) 0%, rgba(113, 63, 18, 0.65) 100%) !important;
-      box-shadow: 0 5px 0 #422006, 0 0 22px rgba(250, 204, 21, 0.45) !important;
-    }
-
-    .option-correct {
-      border-color: #34d399 !important;
-      background: linear-gradient(180deg, rgba(5, 150, 105, 0.65) 0%, rgba(6, 95, 70, 0.8) 100%) !important;
-      box-shadow: 0 5px 0 #064e3b, 0 0 24px rgba(52, 211, 153, 0.5) !important;
-    }
-
-    .option-wrong {
-      border-color: #f87171 !important;
-      background: linear-gradient(180deg, rgba(185, 28, 28, 0.7) 0%, rgba(127, 29, 29, 0.85) 100%) !important;
-      box-shadow: 0 5px 0 #450a0a, 0 0 24px rgba(248, 113, 113, 0.5) !important;
-    }
-
-    /* Animações temáticas */
-    @keyframes pulseGold {
-      0%, 100% { box-shadow: 0 0 18px rgba(234, 179, 8, 0.25); }
-      50% { box-shadow: 0 0 36px rgba(234, 179, 8, 0.55); }
-    }
-
-    @keyframes floatSlow {
-      0%, 100% { transform: translateY(0px) rotate(0deg); }
-      50% { transform: translateY(-7px) rotate(1.5deg); }
-    }
-
-    @keyframes drumShake {
-      0%, 100% { transform: translateX(0); }
-      20% { transform: translateX(-8px) rotate(-1deg); }
-      40% { transform: translateX(8px) rotate(1deg); }
-      60% { transform: translateX(-6px); }
-      80% { transform: translateX(6px); }
-    }
-
-    @keyframes fadeSlideUp {
-      from { opacity: 0; transform: translateY(14px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    .animate-pulse-gold {
-      animation: pulseGold 2.8s infinite ease-in-out;
-    }
-
-    .animate-float {
-      animation: floatSlow 4.2s infinite ease-in-out;
-    }
-
-    .animate-shake {
-      animation: drumShake 0.45s ease-in-out;
-    }
-
-    .animate-fade-up {
-      animation: fadeSlideUp 0.35s ease-out forwards;
-    }
-
-    .timer-bar-fill {
-      transition: width 0.08s linear, background-color 0.25s ease;
+    .btn-voltar:active {
+      transform: scale(0.97);
     }
   </style>
 </head>
-<body class="jungle-pattern min-h-screen flex flex-col items-center justify-center p-3 sm:p-6">
+<body>
+  <main class="tela">
+    <!-- Tela 1: Inicial -->
+    <section id="telaInicial" class="card" aria-labelledby="tituloInicial">
+      <span class="badge">✨ Feliz Natal</span>
+      <h1 id="tituloInicial">Oi Rafa...</h1>
+      <p>Preparei uma surpresinha de Natal para você.</p>
 
-  <!-- Folhagens ornamentais decorativas nas bordas -->
-  <div aria-hidden="true" class="pointer-events-none fixed inset-0 overflow-hidden z-0">
-    <svg class="hidden md:block absolute -top-6 -left-6 w-48 h-48 text-emerald-900/40 transform -rotate-12" viewBox="0 0 200 200" fill="currentColor">
-      <path d="M20,180 C25,80 90,25 185,15 C165,95 110,165 20,180 Z" />
-      <path d="M20,180 C70,120 120,70 185,15" stroke="rgba(250,204,21,0.18)" stroke-width="2.5" fill="none" />
-    </svg>
-    <svg class="hidden md:block absolute -bottom-8 -right-8 w-56 h-56 text-emerald-950/55 transform rotate-12" viewBox="0 0 200 200" fill="currentColor">
-      <path d="M185,20 C175,120 110,175 15,185 C35,105 90,35 185,20 Z" />
-      <path d="M185,20 C130,80 80,130 15,185" stroke="rgba(250,204,21,0.18)" stroke-width="2.5" fill="none" />
-    </svg>
-  </div>
-
-  <!-- Contêiner principal -->
-  <main id="app" class="relative z-10 w-full max-w-2xl mx-auto">
-
-    <!-- ========================================================= -->
-    <!-- TELA 1: BOAS-VINDAS PARA RAFAELA                          -->
-    <!-- ========================================================= -->
-    <section id="start-screen" class="relic-card rounded-3xl p-6 sm:p-9 text-center animate-pulse-gold animate-fade-up">
-      <div class="flex justify-end mb-2">
-        <button
-          id="start-sound-btn"
-          type="button"
-          class="px-3 py-1.5 rounded-xl bg-emerald-950/80 hover:bg-emerald-900/80 border border-emerald-500/30 text-xs sm:text-sm text-emerald-200 font-semibold transition cursor-pointer"
-        >
-          🔊 Som da Selva: Ligado
-        </button>
-      </div>
-
-      <div class="inline-flex items-center justify-center w-20 h-20 sm:w-24 sm:h-24 rounded-2xl bg-gradient-to-br from-amber-500/25 to-emerald-900/60 border-2 border-amber-400/60 mb-5 animate-float shadow-lg">
-        <svg class="w-12 h-12 sm:w-14 sm:h-14 text-amber-300" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <ellipse cx="32" cy="18" rx="18" ry="7" fill="rgba(250,204,21,0.25)" stroke="#FACC15" stroke-width="2.5"/>
-          <path d="M14 18L18 46C18 50 24.3 53 32 53C39.7 53 46 50 46 46L50 18" stroke="#FACC15" stroke-width="2.5"/>
-          <path d="M16 30C24 34 40 34 48 30" stroke="#34D399" stroke-width="2.5" stroke-linecap="round"/>
-          <path d="M17 39C25 43 39 43 47 39" stroke="#FACC15" stroke-width="2" stroke-linecap="round"/>
-          <polygon points="32,8 37,15 32,20 27,15" fill="#34D399" stroke="#A7F3D0" stroke-width="1.5"/>
-        </svg>
-      </div>
-
-      <p class="text-xs sm:text-sm uppercase tracking-[0.25em] text-emerald-300 font-bold mb-3">
-        🥁 Nível 2 • 30 Desafios Relâmpago • Foco em Multiplicação 🥁
-      </p>
-
-      <!-- Mensagem inicial obrigatória -->
-      <h1 class="font-adventure text-xl sm:text-3xl md:text-[1.85rem] font-extrabold leading-snug sm:leading-relaxed text-amber-300 drop-shadow-[0_2px_12px_rgba(234,179,8,0.35)] mb-6 px-1">
-        BEM VINDA AO JOGO RAFAELA, JUMANJI PRECISA DE VC. CHEGUE AO FINAL E DESCUBRA O MISTÉRIO DE JUMANJI E GANHE O SEU PRÊMIO.
-      </h1>
-
-      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-left mb-7">
-        <div class="rounded-2xl bg-emerald-950/70 border border-emerald-500/25 p-3.5">
-          <div class="text-amber-300 font-bold text-sm mb-1">⚡ 5 Segundos</div>
-          <p class="text-xs text-emerald-100/85 leading-relaxed">
-            Cada conta tem apenas <strong>5 segundos</strong> antes do tambor soar!
-          </p>
-        </div>
-        <div class="rounded-2xl bg-emerald-950/70 border border-emerald-500/25 p-3.5">
-          <div class="text-amber-300 font-bold text-sm mb-1">🔄 Reinício Total</div>
-          <p class="text-xs text-emerald-100/85 leading-relaxed">
-            Se errar ou o tempo acabar, você volta à <strong>Rodada 1 com novas contas</strong>!
-          </p>
-        </div>
-        <div class="rounded-2xl bg-emerald-950/70 border border-emerald-500/25 p-3.5">
-          <div class="text-amber-300 font-bold text-sm mb-1">✖️ 30 Rodadas</div>
-          <p class="text-xs text-emerald-100/85 leading-relaxed">
-            <strong>18 multiplicações</strong> e <strong>12 mistas</strong> (÷, +, −) de 1 algarismo!
-          </p>
-        </div>
-      </div>
-
-      <button
-        id="start-btn"
-        type="button"
-        class="btn-gold w-full sm:w-auto px-8 py-4 rounded-2xl font-adventure font-extrabold text-base sm:text-lg tracking-wider uppercase cursor-pointer"
-      >
-        🌿 Iniciar Nível 2 (30 Perguntas)
+      <button id="btnAvancar" class="btn-avancar" type="button">
+        <span>Avançar</span>
+        <span aria-hidden="true">→</span>
       </button>
     </section>
 
-    <!-- ========================================================= -->
-    <!-- TELA 2: JOGO PRINCIPAL (30 RODADAS DE 5 SEGUNDOS)          -->
-    <!-- ========================================================= -->
-    <section id="game-screen" class="hidden relic-card rounded-3xl p-5 sm:p-8 animate-fade-up">
+    <!-- Tela 2: Mensagem -->
+    <section id="telaMensagem" class="card escondida" aria-labelledby="tituloMensagem">
+      <div class="topo" aria-hidden="true">🎄✨❤️</div>
+      <span class="badge">Do seu pai</span>
+      <h1 id="tituloMensagem" class="titulo-mensagem">Rafa, feliz natal</h1>
 
-      <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
-        <div class="flex items-center gap-2.5">
-          <span class="inline-flex items-center justify-center px-3 py-1 rounded-xl bg-amber-400/15 border border-amber-400/40 text-amber-300 font-adventure font-bold text-sm sm:text-base">
-            Rodada <span id="round-current" class="mx-1 text-white">1</span> / 30
-          </span>
-          <span id="attempt-badge" class="text-xs sm:text-sm px-2.5 py-1 rounded-xl bg-emerald-900/70 border border-emerald-500/30 text-emerald-200 font-semibold">
-            Tentativa #1
-          </span>
-        </div>
-
-        <button
-          id="sound-toggle-btn"
-          type="button"
-          aria-label="Alternar efeitos sonoros"
-          class="px-3 py-1.5 rounded-xl bg-emerald-950/80 hover:bg-emerald-900/80 border border-emerald-500/30 text-xs sm:text-sm text-emerald-200 font-semibold transition cursor-pointer"
-        >
-          🔊 Som: Ligado
-        </button>
+      <div class="mensagem">
+        <p>Pai ama você mais do que tudo nessa vida.</p>
+        <p>Você foi uma filha incrível esse ano. Parabéns pelo comportamento na escola, pelas notas, pelo carinho com o pai.</p>
+        <p>Uma noite de natal linda pra você.</p>
       </div>
 
-      <!-- Barra de progresso das 30 rodadas -->
-      <div class="mb-5">
-        <div class="flex justify-between text-[11px] uppercase tracking-wider text-emerald-300/80 font-semibold mb-1.5">
-          <span>Trilha da Selva • Nível 2</span>
-          <span id="progress-percent">3%</span>
-        </div>
-        <div class="w-full h-2.5 bg-emerald-950 rounded-full overflow-hidden border border-emerald-500/20">
-          <div
-            id="trail-progress-bar"
-            class="h-full bg-gradient-to-r from-emerald-400 via-amber-400 to-amber-300 transition-all duration-300 rounded-full"
-            style="width: 3.33%;"
-          ></div>
-        </div>
-      </div>
+      <div class="destaque-amor">TE AMO MAIS DE MIL MILHÕES.</div>
 
-      <!-- Temporizador regressivo de 5.0 segundos -->
-      <div class="mb-6 bg-black/35 rounded-2xl p-3.5 border border-amber-400/25">
-        <div class="flex items-center justify-between mb-2">
-          <span class="text-xs sm:text-sm font-bold uppercase tracking-wider text-amber-200 flex items-center gap-1.5">
-            <span>⏳ Tempo da Rodada</span>
-          </span>
-          <span id="timer-text" class="font-adventure font-extrabold text-lg sm:text-xl text-amber-300">
-            5.0s
-          </span>
-        </div>
-        <div class="w-full h-3.5 bg-emerald-950 rounded-full overflow-hidden border border-white/10">
-          <div
-            id="timer-bar"
-            class="timer-bar-fill h-full bg-emerald-400 rounded-full"
-            style="width: 100%;"
-          ></div>
-        </div>
-      </div>
-
-      <!-- Pergunta matemática -->
-      <div id="question-box" class="text-center mb-6 py-4 px-3 rounded-2xl bg-emerald-950/55 border border-emerald-400/20">
-        <p id="operation-label" class="text-xs uppercase tracking-[0.2em] text-emerald-300 font-bold mb-2">
-          Multiplicação
-        </p>
-        <div id="question-equation" class="font-adventure text-4xl sm:text-6xl font-black text-amber-300 tracking-wide drop-shadow-[0_3px_12px_rgba(250,204,21,0.25)]">
-          3 × 4 = ?
-        </div>
-      </div>
-
-      <!-- 4 alternativas -->
-      <div id="options-grid" class="grid grid-cols-2 gap-3 sm:gap-4 mb-5"></div>
-
-      <!-- Feedback inline -->
-      <div id="feedback-banner" class="hidden rounded-2xl p-3.5 sm:p-4 mb-5 text-center font-semibold text-sm sm:text-base border"></div>
-
-      <!-- Ações inferiores -->
-      <div class="flex flex-col sm:flex-row items-center justify-between gap-3 pt-1">
-        <button
-          id="restart-manual-btn"
-          type="button"
-          class="w-full sm:w-auto px-4 py-3 rounded-xl bg-emerald-950/80 hover:bg-emerald-900/80 border border-emerald-500/30 text-emerald-200 text-xs sm:text-sm font-bold uppercase tracking-wider transition cursor-pointer"
-        >
-          ↺ Reiniciar com Novas Contas
-        </button>
-
-        <button
-          id="next-btn"
-          type="button"
-          disabled
-          class="btn-gold w-full sm:w-auto px-7 py-3.5 rounded-xl font-adventure font-extrabold text-sm sm:text-base uppercase tracking-wider cursor-pointer"
-        >
-          Avançar ➜
-        </button>
-      </div>
-    </section>
-
-    <!-- ========================================================= -->
-    <!-- TELA 3: VITÓRIA FINAL — MISTÉRIO E PRESENTE DE NATAL      -->
-    <!-- ========================================================= -->
-    <section id="victory-screen" class="hidden relic-card rounded-3xl p-6 sm:p-9 text-center animate-pulse-gold animate-fade-up">
-      <div class="inline-flex items-center justify-center w-20 h-20 sm:w-24 sm:h-24 rounded-full bg-gradient-to-br from-amber-300 via-amber-500 to-amber-700 text-emerald-950 shadow-[0_0_35px_rgba(250,204,21,0.65)] mb-4 animate-float">
-        <svg class="w-11 h-11 sm:w-12 sm:h-12" viewBox="0 0 24 24" fill="currentColor">
-          <path d="M5 3h14a1 1 0 0 1 1 1v3a5 5 0 0 1-4 4.9V14a4 4 0 0 1-3 3.87V20h3a1 1 0 1 1 0 2H8a1 1 0 1 1 0-2h3v-2.13A4 4 0 0 1 8 14v-2.1A5 5 0 0 1 4 7V4a1 1 0 0 1 1-1zm1 2v2a3 3 0 0 0 2 2.83V5H6zm10 0v4.83A3 3 0 0 0 18 7V5h-2z"/>
-        </svg>
-      </div>
-
-      <p class="text-xs sm:text-sm uppercase tracking-[0.25em] text-amber-300 font-extrabold mb-2">
-        ✨ 30 de 30 Rodadas Concluídas em 5 Segundos! ✨
-      </p>
-
-      <h2 class="font-adventure text-2xl sm:text-4xl font-black text-white mb-5">
-        Parabéns, Rafaela! Você Salvou Jumanji!
-      </h2>
-
-      <!-- Mistério de Jumanji -->
-      <div class="rounded-2xl bg-emerald-950/80 border-2 border-emerald-400/40 p-4 sm:p-5 text-left mb-5">
-        <h3 class="font-adventure text-base sm:text-lg font-bold text-emerald-300 uppercase tracking-wider mb-2">
-          🔮 O Mistério de Jumanji Revelado
-        </h3>
-        <p class="text-sm sm:text-base text-emerald-50/95 leading-relaxed">
-          O verdadeiro mistério de <strong>Jumanji</strong> não estava apenas na selva selvagem, mas na <strong>mente ágil e corajosa</strong> de quem nunca desiste! Cada tambor que soou em 5 segundos despertou a sabedoria ancestral do templo, provando que calma, foco e rapidez vencem qualquer desafio da floresta.
-        </p>
-      </div>
-
-      <!-- Prêmio final obrigatório -->
-      <div class="rounded-2xl bg-gradient-to-br from-amber-500/20 via-amber-400/10 to-emerald-900/40 border-2 border-amber-300/70 p-5 sm:p-6 mb-7 shadow-[0_0_30px_rgba(250,204,21,0.2)]">
-        <div class="text-xs uppercase tracking-[0.22em] text-amber-200 font-bold mb-1">
-          🏅 Tesouro Real Conquistado
-        </div>
-        <p class="font-adventure text-2xl sm:text-3xl font-extrabold text-amber-300 leading-snug">
-          PRESENTE DE NATAL
-        </p>
-      </div>
-
-      <button
-        id="play-again-btn"
-        type="button"
-        class="btn-gold w-full sm:w-auto px-8 py-4 rounded-2xl font-adventure font-extrabold text-base sm:text-lg uppercase tracking-wider cursor-pointer"
-      >
-        🎲 Jogar Novamente (Novas Contas)
+      <button id="btnVoltar" class="btn-voltar" type="button">
+        ← Voltar ao início
       </button>
     </section>
-
   </main>
 
   <script>
-    /**
-     * Jumanji Nível 2: O Mistério de Rafaela (30 Perguntas)
-     * - 30 rodadas de nível fácil (1 algarismo, 2 termos), maioria de multiplicação (18 × e 12 ÷, +, −)
-     * - Temporizador de 5.0 segundos por pergunta com barra e cores dinâmicas
-     * - Se errar ou o tempo acabar: feedback, animação de tremor e reinício na Rodada 1 com novas contas
-     * - Efeitos sonoros sintéticos de tambores e selva via Web Audio API com botão de som
-     */
-
-    const TOTAL_ROUNDS = 30;
-    const QUESTION_TIME_SECONDS = 5.0;
-
-    // Distribuição do Nível 2: 18 multiplicações + 12 mistas (4 ÷, 4 +, 4 −)
-    const LEVEL_2_OPERATIONS = [
-      '×', '×', '×', '×', '×', '×',
-      '×', '×', '×', '×', '×', '×',
-      '×', '×', '×', '×', '×', '×',
-      '÷', '÷', '÷', '÷',
-      '+', '+', '+', '+',
-      '-', '-', '-', '-'
-    ];
-
-    const state = {
-      currentRoundIndex: 0,
-      attemptNumber: 1,
-      questions: [],
-      selectedOption: null,
-      isRoundResolved: false,
-      timeLeft: QUESTION_TIME_SECONDS,
-      timerIntervalId: null,
-      restartTimeoutId: null,
-      soundEnabled: true,
-      audioCtx: null
-    };
-
-    const dom = {
-      startScreen: document.getElementById('start-screen'),
-      gameScreen: document.getElementById('game-screen'),
-      victoryScreen: document.getElementById('victory-screen'),
-      startBtn: document.getElementById('start-btn'),
-      startSoundBtn: document.getElementById('start-sound-btn'),
-      soundToggleBtn: document.getElementById('sound-toggle-btn'),
-      roundCurrent: document.getElementById('round-current'),
-      attemptBadge: document.getElementById('attempt-badge'),
-      progressPercent: document.getElementById('progress-percent'),
-      trailProgressBar: document.getElementById('trail-progress-bar'),
-      timerText: document.getElementById('timer-text'),
-      timerBar: document.getElementById('timer-bar'),
-      questionBox: document.getElementById('question-box'),
-      operationLabel: document.getElementById('operation-label'),
-      questionEquation: document.getElementById('question-equation'),
-      optionsGrid: document.getElementById('options-grid'),
-      feedbackBanner: document.getElementById('feedback-banner'),
-      restartManualBtn: document.getElementById('restart-manual-btn'),
-      nextBtn: document.getElementById('next-btn'),
-      playAgainBtn: document.getElementById('play-again-btn')
-    };
-
-    function getAudioContext() {
-      if (!state.soundEnabled) return null;
-      try {
-        if (!state.audioCtx) {
-          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-          if (AudioContextClass) {
-            state.audioCtx = new AudioContextClass();
-          }
-        }
-        if (state.audioCtx && state.audioCtx.state === 'suspended') {
-          state.audioCtx.resume();
-        }
-        return state.audioCtx;
-      } catch (_) {
-        return null;
-      }
-    }
-
-    function playSound(type) {
-      const ctx = getAudioContext();
-      if (!ctx) return;
-
-      try {
-        const now = ctx.currentTime;
-
-        if (type === 'drum') {
-          const osc = ctx.createOscillator();
-          const gain = ctx.createGain();
-          osc.type = 'sine';
-          osc.frequency.setValueAtTime(140, now);
-          osc.frequency.exponentialRampToValueAtTime(50, now + 0.22);
-          gain.gain.setValueAtTime(0.22, now);
-          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
-          osc.connect(gain);
-          gain.connect(ctx.destination);
-          osc.start(now);
-          osc.stop(now + 0.25);
-
-          const osc2 = ctx.createOscillator();
-          const gain2 = ctx.createGain();
-          osc2.type = 'triangle';
-          osc2.frequency.setValueAtTime(205, now + 0.12);
-          osc2.frequency.exponentialRampToValueAtTime(75, now + 0.28);
-          gain2.gain.setValueAtTime(0.1, now + 0.12);
-          gain2.gain.exponentialRampToValueAtTime(0.001, now + 0.3);
-          osc2.connect(gain2);
-          gain2.connect(ctx.destination);
-          osc2.start(now + 0.12);
-          osc2.stop(now + 0.31);
-        } else if (type === 'correct') {
-          const notes = [523.25, 659.25, 783.99];
-          notes.forEach((freq, idx) => {
-            const osc = ctx.createOscillator();
-            const gain = ctx.createGain();
-            osc.type = 'triangle';
-            const start = now + idx * 0.06;
-            osc.frequency.setValueAtTime(freq, start);
-            gain.gain.setValueAtTime(0.14, start);
-            gain.gain.exponentialRampToValueAtTime(0.001, start + 0.22);
-            osc.connect(gain);
-            gain.connect(ctx.destination);
-            osc.start(start);
-            osc.stop(start + 0.24);
-          });
-        } else if (type === 'wrong') {
-          const osc = ctx.createOscillator();
-          const gain = ctx.createGain();
-          osc.type = 'sawtooth';
-          osc.frequency.setValueAtTime(190, now);
-          osc.frequency.linearRampToValueAtTime(90, now + 0.35);
-          gain.gain.setValueAtTime(0.14, now);
-          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.38);
-          osc.connect(gain);
-          gain.connect(ctx.destination);
-          osc.start(now);
-          osc.stop(now + 0.4);
-        } else if (type === 'victory') {
-          playSound('drum');
-          const notes = [523.25, 659.25, 783.99, 1046.5];
-          notes.forEach((freq, idx) => {
-            const osc = ctx.createOscillator();
-            const gain = ctx.createGain();
-            osc.type = 'triangle';
-            const start = now + 0.16 + idx * 0.11;
-            osc.frequency.setValueAtTime(freq, start);
-            gain.gain.setValueAtTime(0.15, start);
-            gain.gain.exponentialRampToValueAtTime(0.001, start + 0.3);
-            osc.connect(gain);
-            gain.connect(ctx.destination);
-            osc.start(start);
-            osc.stop(start + 0.32);
-          });
-        }
-      } catch (_) {
-        // Ignora falhas de áudio antes de interação do usuário
-      }
-    }
-
-    function syncSoundButtons() {
-      dom.soundToggleBtn.textContent = state.soundEnabled ? '🔊 Som: Ligado' : '🔇 Som: Mudo';
-      dom.startSoundBtn.textContent = state.soundEnabled ? '🔊 Som da Selva: Ligado' : '🔇 Som da Selva: Mudo';
-    }
-
-    function randInt(min, max) {
-      return Math.floor(Math.random() * (max - min + 1)) + min;
-    }
-
-    function shuffleArray(arr) {
-      const copy = [...arr];
-      for (let i = copy.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [copy[i], copy[j]] = [copy[j], copy[i]];
-      }
-      return copy;
-    }
-
-    /**
-     * Gera uma conta de 1 algarismo e 2 parcelas para a operação especificada.
-     */
-    function generateSingleQuestion(forcedOp) {
-      const op = forcedOp || '×';
-      let a = 1;
-      let b = 1;
-      let answer = 0;
-      let label = 'Multiplicação';
-
-      if (op === '×') {
-        a = randInt(1, 9);
-        b = randInt(1, 9);
-        answer = a * b;
-        label = 'Multiplicação';
-      } else if (op === '+') {
-        a = randInt(1, 9);
-        b = randInt(1, 9);
-        answer = a + b;
-        label = 'Adição';
-      } else if (op === '-') {
-        a = randInt(1, 9);
-        b = randInt(1, a);
-        answer = a - b;
-        label = 'Subtração';
-      } else if (op === '÷') {
-        const divisor = randInt(1, 9);
-        const maxQuotient = Math.floor(9 / divisor);
-        const quotient = randInt(1, Math.max(1, maxQuotient));
-        a = divisor * quotient;
-        b = divisor;
-        answer = quotient;
-        label = 'Divisão';
-      }
-
-      const distractors = new Set();
-      const candidates = [
-        answer + 1,
-        answer - 1,
-        answer + 2,
-        Math.max(0, answer - 2),
-        a + b,
-        Math.abs(a - b),
-        randInt(1, 24)
-      ];
-
-      for (const cand of shuffleArray(candidates)) {
-        if (distractors.size >= 3) break;
-        if (Number.isInteger(cand) && cand >= 0 && cand !== answer) {
-          distractors.add(cand);
-        }
-      }
-
-      let fallback = 1;
-      while (distractors.size < 3) {
-        if (fallback !== answer) distractors.add(fallback);
-        fallback++;
-      }
-
-      return {
-        op,
-        label,
-        a,
-        b,
-        answer,
-        options: shuffleArray([answer, ...distractors]),
-        displayText: `${a} ${op} ${b} = ?`
-      };
-    }
-
-    /**
-     * Gera 30 perguntas aleatórias com maioria de multiplicação (18 × e 12 mistas).
-     */
-    function generateThirtyQuestions() {
-      const ops = shuffleArray(LEVEL_2_OPERATIONS);
-      const list = ops.map((op) => generateSingleQuestion(op));
-      return shuffleArray(list);
-    }
-
-    function stopTimer() {
-      if (state.timerIntervalId !== null) {
-        clearInterval(state.timerIntervalId);
-        state.timerIntervalId = null;
-      }
-      if (state.restartTimeoutId !== null) {
-        clearTimeout(state.restartTimeoutId);
-        state.restartTimeoutId = null;
-      }
-    }
-
-    function updateTimerVisuals(remaining) {
-      dom.timerText.textContent = `${remaining.toFixed(1)}s`;
-      const pct = Math.max(0, Math.min(100, (remaining / QUESTION_TIME_SECONDS) * 100));
-      dom.timerBar.style.width = `${pct}%`;
-
-      if (remaining > 2.5) {
-        dom.timerBar.className = 'timer-bar-fill h-full bg-emerald-400 rounded-full';
-        dom.timerText.className = 'font-adventure font-extrabold text-lg sm:text-xl text-emerald-300';
-      } else if (remaining > 1.2) {
-        dom.timerBar.className = 'timer-bar-fill h-full bg-amber-400 rounded-full';
-        dom.timerText.className = 'font-adventure font-extrabold text-lg sm:text-xl text-amber-300';
-      } else {
-        dom.timerBar.className = 'timer-bar-fill h-full bg-red-500 rounded-full';
-        dom.timerText.className = 'font-adventure font-extrabold text-lg sm:text-xl text-red-400';
-      }
-    }
-
-    function startQuestionTimer() {
-      if (state.timerIntervalId !== null) {
-        clearInterval(state.timerIntervalId);
-        state.timerIntervalId = null;
-      }
-
-      state.timeLeft = QUESTION_TIME_SECONDS;
-      updateTimerVisuals(state.timeLeft);
-
-      const tickMs = 50;
-      const startTimestamp = performance.now();
-
-      state.timerIntervalId = setInterval(() => {
-        if (state.isRoundResolved) {
-          clearInterval(state.timerIntervalId);
-          state.timerIntervalId = null;
-          return;
-        }
-
-        const elapsedSeconds = (performance.now() - startTimestamp) / 1000;
-        const remaining = Math.max(0, QUESTION_TIME_SECONDS - elapsedSeconds);
-        state.timeLeft = remaining;
-        updateTimerVisuals(remaining);
-
-        if (remaining <= 0) {
-          clearInterval(state.timerIntervalId);
-          state.timerIntervalId = null;
-          handleTimeout();
-        }
-      }, tickMs);
-    }
-
-    function showScreen(screenName) {
-      dom.startScreen.classList.add('hidden');
-      dom.gameScreen.classList.add('hidden');
-      dom.victoryScreen.classList.add('hidden');
-
-      if (screenName === 'start') dom.startScreen.classList.remove('hidden');
-      else if (screenName === 'game') dom.gameScreen.classList.remove('hidden');
-      else if (screenName === 'victory') dom.victoryScreen.classList.remove('hidden');
-    }
-
-    function showFeedback(message, tone = 'info') {
-      dom.feedbackBanner.classList.remove(
-        'hidden',
-        'bg-emerald-950/80', 'border-emerald-400/50', 'text-emerald-200',
-        'bg-red-950/85', 'border-red-400/60', 'text-red-200',
-        'bg-amber-950/80', 'border-amber-400/50', 'text-amber-200'
-      );
-
-      if (tone === 'success') {
-        dom.feedbackBanner.classList.add('bg-emerald-950/80', 'border-emerald-400/50', 'text-emerald-200');
-      } else if (tone === 'error') {
-        dom.feedbackBanner.classList.add('bg-red-950/85', 'border-red-400/60', 'text-red-200');
-      } else {
-        dom.feedbackBanner.classList.add('bg-amber-950/80', 'border-amber-400/50', 'text-amber-200');
-      }
-
-      dom.feedbackBanner.textContent = message;
-    }
-
-    function hideFeedback() {
-      dom.feedbackBanner.classList.add('hidden');
-      dom.feedbackBanner.textContent = '';
-    }
-
-    function lockOptions() {
-      const buttons = dom.optionsGrid.querySelectorAll('button');
-      buttons.forEach((btn) => {
-        btn.disabled = true;
-        btn.classList.remove('cursor-pointer');
-      });
-    }
-
-    function restartGame(reasonMessage = '') {
-      stopTimer();
-      state.attemptNumber += 1;
-      state.currentRoundIndex = 0;
-      state.questions = generateThirtyQuestions();
-      playSound('drum');
-      renderRound();
-
-      if (reasonMessage) {
-        showFeedback(reasonMessage, 'error');
-      }
-    }
-
-    function handleTimeout() {
-      if (state.isRoundResolved) return;
-      state.isRoundResolved = true;
-      lockOptions();
-      playSound('wrong');
-
-      dom.questionBox.classList.remove('animate-shake');
-      void dom.questionBox.offsetWidth;
-      dom.questionBox.classList.add('animate-shake');
-
-      const correctVal = state.questions[state.currentRoundIndex].answer;
-      showFeedback(
-        `⏰ Tempo de 5 segundos esgotado! A resposta era ${correctVal}. Voltando à Rodada 1 com novas contas!`,
-        'error'
-      );
-
-      state.restartTimeoutId = setTimeout(() => {
-        restartGame(
-          '🥁 Tempo esgotado! Nova tentativa iniciada na Rodada 1 com contas aleatórias.'
-        );
-      }, 1550);
-    }
-
-    function handleOptionSelect(chosenValue, clickedBtn) {
-      if (state.isRoundResolved) return;
-
-      const currentQuestion = state.questions[state.currentRoundIndex];
-      state.selectedOption = chosenValue;
-      state.isRoundResolved = true;
-
-      if (state.timerIntervalId !== null) {
-        clearInterval(state.timerIntervalId);
-        state.timerIntervalId = null;
-      }
-      lockOptions();
-
-      clickedBtn.classList.add('option-selected');
-
-      if (chosenValue === currentQuestion.answer) {
-        clickedBtn.classList.remove('option-selected');
-        clickedBtn.classList.add('option-correct');
-        playSound('correct');
-        dom.nextBtn.disabled = false;
-
-        if (state.currentRoundIndex === TOTAL_ROUNDS - 1) {
-          showFeedback(
-            '🎉 Incrível, Rafaela! Você acertou a 30ª rodada! Clique em "Concluir Jumanji" para ver o mistério e o prêmio!',
-            'success'
-          );
-        } else {
-          showFeedback(
-            `✨ Mandou bem, Rafaela! ${currentQuestion.a} ${currentQuestion.op} ${currentQuestion.b} = ${currentQuestion.answer}. Clique em "Avançar"!`,
-            'success'
-          );
-        }
-      } else {
-        clickedBtn.classList.remove('option-selected');
-        clickedBtn.classList.add('option-wrong');
-
-        dom.optionsGrid.querySelectorAll('button').forEach((btn) => {
-          if (Number(btn.dataset.value) === currentQuestion.answer) {
-            btn.classList.add('option-correct');
-          }
-        });
-
-        playSound('wrong');
-        dom.questionBox.classList.remove('animate-shake');
-        void dom.questionBox.offsetWidth;
-        dom.questionBox.classList.add('animate-shake');
-
-        showFeedback(
-          `💥 Ops! Você escolheu ${chosenValue}, mas o certo era ${currentQuestion.answer}. Voltando à Rodada 1 com novas contas!`,
-          'error'
-        );
-
-        state.restartTimeoutId = setTimeout(() => {
-          restartGame(
-            '🥁 Você errou e voltou ao início! Novas contas aleatórias foram sorteadas para Rafaela.'
-          );
-        }, 1600);
-      }
-    }
-
-    function nextRound() {
-      if (!state.isRoundResolved || dom.nextBtn.disabled) return;
-
-      if (state.currentRoundIndex < TOTAL_ROUNDS - 1) {
-        state.currentRoundIndex += 1;
-        renderRound();
-      } else {
-        stopTimer();
-        playSound('victory');
-        showScreen('victory');
-      }
-    }
-
-    function renderRound() {
-      const roundNum = state.currentRoundIndex + 1;
-      const q = state.questions[state.currentRoundIndex];
-
-      state.selectedOption = null;
-      state.isRoundResolved = false;
-
-      dom.roundCurrent.textContent = String(roundNum);
-      dom.attemptBadge.textContent = `Tentativa #${state.attemptNumber}`;
-
-      const pct = Math.round((roundNum / TOTAL_ROUNDS) * 100);
-      dom.progressPercent.textContent = `${pct}%`;
-      dom.trailProgressBar.style.width = `${(roundNum / TOTAL_ROUNDS) * 100}%`;
-
-      dom.operationLabel.textContent = q.op === '×' ? `${q.label} • Foco Nível 2` : q.label;
-      dom.questionEquation.textContent = q.displayText;
-
-      dom.nextBtn.disabled = true;
-      dom.nextBtn.textContent = roundNum === TOTAL_ROUNDS ? 'Concluir Jumanji 🏆' : 'Avançar ➜';
-
-      hideFeedback();
-      dom.questionBox.classList.remove('animate-shake');
-
-      dom.optionsGrid.innerHTML = '';
-      q.options.forEach((optValue) => {
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'option-btn rounded-2xl py-4 sm:py-5 px-4 font-adventure text-2xl sm:text-3xl font-extrabold text-white cursor-pointer';
-        btn.textContent = String(optValue);
-        btn.dataset.value = String(optValue);
-        btn.addEventListener('click', () => handleOptionSelect(optValue, btn));
-        dom.optionsGrid.appendChild(btn);
-      });
-
-      startQuestionTimer();
-    }
-
-    function startFreshGame() {
-      stopTimer();
-      state.attemptNumber = 1;
-      state.currentRoundIndex = 0;
-      state.questions = generateThirtyQuestions();
-      showScreen('game');
-      renderRound();
-    }
-
-    function toggleSound() {
-      state.soundEnabled = !state.soundEnabled;
-      syncSoundButtons();
-      if (state.soundEnabled) {
-        playSound('drum');
-      }
-    }
-
-    // Event Listeners
-    dom.startBtn.addEventListener('click', () => {
-      playSound('drum');
-      startFreshGame();
+    const telaInicial = document.getElementById("telaInicial");
+    const telaMensagem = document.getElementById("telaMensagem");
+    const btnAvancar = document.getElementById("btnAvancar");
+    const btnVoltar = document.getElementById("btnVoltar");
+
+    btnAvancar.addEventListener("click", () => {
+      telaInicial.classList.add("escondida");
+      telaMensagem.classList.remove("escondida");
+      window.scrollTo({ top: 0, behavior: "smooth" });
     });
 
-    dom.startSoundBtn.addEventListener('click', toggleSound);
-    dom.soundToggleBtn.addEventListener('click', toggleSound);
-
-    dom.nextBtn.addEventListener('click', nextRound);
-
-    dom.restartManualBtn.addEventListener('click', () => {
-      restartGame('🔄 Jogo reiniciado na Rodada 1 com novas contas aleatórias!');
+    btnVoltar.addEventListener("click", () => {
+      telaMensagem.classList.add("escondida");
+      telaInicial.classList.remove("escondida");
+      window.scrollTo({ top: 0, behavior: "smooth" });
     });
-
-    dom.playAgainBtn.addEventListener('click', () => {
-      playSound('drum');
-      startFreshGame();
-    });
-
-    window.addEventListener('keydown', (event) => {
-      if (dom.gameScreen.classList.contains('hidden')) return;
-
-      if (!state.isRoundResolved && ['1', '2', '3', '4'].includes(event.key)) {
-        const idx = Number(event.key) - 1;
-        const buttons = dom.optionsGrid.querySelectorAll('button');
-        if (buttons[idx]) buttons[idx].click();
-      } else if ((event.key === 'Enter' || event.key === ' ') && !dom.nextBtn.disabled) {
-        event.preventDefault();
-        dom.nextBtn.click();
-      }
-    });
-
-    syncSoundButtons();
-    showScreen('start');
   </script>
 </body>
 </html>
